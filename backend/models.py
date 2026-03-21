@@ -1,4 +1,5 @@
 import uuid
+from typing import Optional
 
 from sqlalchemy import Boolean, ForeignKey, String, Text
 from sqlalchemy.dialects.postgresql import UUID
@@ -35,11 +36,11 @@ class Persona(Base):
   )
   nombres: Mapped[str] = mapped_column(String(100), nullable=False)
   apellidos: Mapped[str] = mapped_column(String(100), nullable=False)
-  correo: Mapped[str | None] = mapped_column(String(150), nullable=True)
-  nro_celular: Mapped[str | None] = mapped_column(String(20), nullable=True)
-  direccion: Mapped[str | None] = mapped_column(String(200), nullable=True)
-  observaciones: Mapped[str | None] = mapped_column(Text, nullable=True)
-  fotografia: Mapped[str | None] = mapped_column(Text, nullable=True)
+  correo: Mapped[Optional[str]] = mapped_column(String(150), nullable=True)
+  nro_celular: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
+  direccion: Mapped[Optional[str]] = mapped_column(String(200), nullable=True)
+  observaciones: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+  fotografia: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
   esta_activo: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
 
   grupo_codigo: Mapped[uuid.UUID] = mapped_column(
